@@ -5,3 +5,6 @@
 /raw_data/swb_sph/
 /raw_data/swb_ms98_transcriptions/
 /data/
+*.xml
+*.pyc
+/.idea

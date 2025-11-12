@@ -49,7 +49,7 @@ def run_language_based(audio_file, text_df, device):
 
     # Initialize Bert model and load in pre-trained weights
     model = BertForTokenClassification.from_pretrained('bert-base-uncased', num_labels=5)
-    model.load_state_dict(torch.load('demo_models/language.pt', map_location='cpu'))
+    model.load_state_dict(torch.load('demo_models/language.pt', map_location='cpu'), strict=False)
     print('loaded finetuned language model') 
 
     model.config.output_hidden_states = True
@@ -77,8 +77,10 @@ def convert_word_to_framelevel(audio_file, df):
 
     # How long does the frame-level output need to be?
     df['end'] = df['end'] + 0.01
-    info = torchaudio.info(audio_file)
-    end = info.num_frames / info.sample_rate
+    # info = torchaudio.info(audio_file)
+    waveform, sample_rate = torchaudio.load(audio_file)
+    num_frames = waveform.shape[1]
+    end = num_frames / sample_rate
 
     # Initialize lists for frame-level predictions and embeddings (every 10 ms)
     frame_time = np.arange(0, end, 0.01).tolist()
