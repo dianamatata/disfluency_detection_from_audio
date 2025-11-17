@@ -8,3 +8,6 @@
 *.xml
 *.pyc
 /.idea
+/out
+.DS_Store
+*.pt
