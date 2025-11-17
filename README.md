@@ -34,9 +34,9 @@ Given some input.wav, we can run any of these options:
 
 
 ```
-audio_file_path="/Users/avalos/Documents/Programming/virtuosis/data/input/DementiaNet/dementia/Aileen Hernandez/aileenhernandez_0.wav"
-output_file="pred.csv"
-output_trans="trans.csv"
+audio_file_path="/Users/avalos/Documents/Programming/virtuosis/data/input/DementiaNet/dementia/Aileen Hernandez/aileenhernandez_5_2.wav"
+output_file="ou/pred.csv"
+output_trans="out/trans.csv"
 cmd="python3 demo.py --audio_file \"$audio_file_path\" --output_file \"$output_file\" --output_trans \"$output_trans\" --modality multimodal"
 echo "$cmd"
 eval $cmd
